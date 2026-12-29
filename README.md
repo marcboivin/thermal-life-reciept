@@ -11,8 +11,6 @@ Custom integration to print text on a [Life Receit](../receipt-test) printer (ES
 
 Requires Home Assistant 2024.12 or newer. The printer must be reachable over HTTP (port 80) from Home Assistant.
 
-Before publishing, replace `OWNER` in `custom_components/life_receit/manifest.json` with your GitHub user.
-
 ## Usage
 
 ### Action `life_receit.print`

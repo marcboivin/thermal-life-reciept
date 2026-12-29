@@ -3,10 +3,10 @@
   "name": "Life Receit",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/OWNER/ha-life-receit",
+  "documentation": "https://github.com/marcboivin/thermal-life-reciept",
   "integration_type": "service",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/OWNER/ha-life-receit/issues",
+  "issue_tracker": "https://github.com/marcboivin/thermal-life-reciept/issues",
   "requirements": [],
   "version": "1.0.0"
 }
