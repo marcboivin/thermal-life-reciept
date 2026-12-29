@@ -8,7 +8,10 @@ Custom integration to print text on a [Life Receit](firmware/README.md) printer 
 - `blueprints/automation/life_receit/`: automation blueprints (imported from the README buttons).
 - `firmware/`: ESP32-C3 PlatformIO firmware for the printer, with wiring and build instructions in [firmware/README.md](firmware/README.md).
 
-## Install with HACS
+<!-- ha-marketplace:exclude-start -->
+## Install with the Marketplace or HACS
+
+Home Assistant 2026.11 and newer ship HACS as the built-in [Marketplace](https://hacs.xyz/docs/marketplace/) ([docs](https://next.home-assistant.io/integrations/marketplace/)). It uses the same repositories and `hacs.json`.
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=marcboivin&repository=thermal-life-reciept&category=integration)
 
@@ -31,6 +34,7 @@ Do not add this repository under **Settings, Apps**. That is only for add-on (ap
 **Then, on both:** **Settings, Devices & services, Add integration, Life Receit.** Enter the printer host (`receipt.local` or its IP) and the API key from the printer's `/admin` page.
 
 Requires Home Assistant 2024.12 or newer. The printer must be reachable over HTTP (port 80) from Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Usage
 
