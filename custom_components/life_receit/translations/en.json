@@ -1,0 +1,56 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Life Receit printer",
+        "description": "Enter the printer address and the API key set in its /admin page.",
+        "data": {
+          "host": "Host or IP address",
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the printer. Check the address and that it is powered and on the network.",
+      "invalid_auth": "The printer rejected the API key.",
+      "api_disabled": "The API is disabled on the printer. Set a key in its /admin page first."
+    },
+    "abort": {
+      "already_configured": "This printer is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Printer options",
+        "data": {
+          "columns": "Paper width in characters"
+        }
+      }
+    }
+  },
+  "services": {
+    "print": {
+      "name": "Print",
+      "description": "Wrap text to the printer width and print it on the receipt printer.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Text to print. Long lines are wrapped to the paper width."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional heading printed above the message."
+        },
+        "columns": {
+          "name": "Columns",
+          "description": "Override the paper width in characters for this print."
+        },
+        "entry_id": {
+          "name": "Printer entry ID",
+          "description": "Only needed with several printers. Defaults to the first one."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+print:
+  name: Print
+  description: Wrap text to the printer width and print it on the receipt printer.
+  fields:
+    message:
+      name: Message
+      description: Text to print. Long lines are wrapped to the paper width.
+      required: true
+      example: "Buy milk\nCall the plumber"
+      selector:
+        text:
+          multiline: true
+    title:
+      name: Title
+      description: Optional heading printed above the message.
+      required: false
+      example: "TODO"
+      selector:
+        text:
+    columns:
+      name: Columns
+      description: Override the paper width in characters for this print.
+      required: false
+      default: 32
+      selector:
+        number:
+          min: 16
+          max: 64
+          mode: box
+    entry_id:
+      name: Printer entry ID
+      description: Only needed with several printers. Defaults to the first one.
+      required: false
+      selector:
+        text:
