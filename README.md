@@ -1,6 +1,11 @@
 # Life Receit for Home Assistant
 
-Custom integration to print text on a [Life Receit](../receipt-test) printer (ESP32-C3 + 58 mm ESC/POS thermal printer). Text is wrapped to the paper width (32 columns by default) before it is sent.
+Custom integration to print text on a [Life Receit](firmware/README.md) printer (ESP32-C3 + 58 mm ESC/POS thermal printer). Text is wrapped to the paper width (32 columns by default) before it is sent.
+
+## Repository layout
+
+- `custom_components/life_receit/`: the Home Assistant integration (installed through HACS).
+- `firmware/`: ESP32-C3 PlatformIO firmware for the printer, with wiring and build instructions in [firmware/README.md](firmware/README.md).
 
 ## Install with HACS
 
