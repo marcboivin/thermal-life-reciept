@@ -1,0 +1,84 @@
+blueprint:
+  name: Life Receit - Print when a value crosses a threshold
+  description: >
+    Print a line on the Life Receit printer when a numeric sensor goes above or
+    below a threshold. It prints once when the value crosses the threshold, not on
+    every update while it stays past it.
+  domain: automation
+  author: marcboivin
+  source_url: https://github.com/marcboivin/thermal-life-reciept/blob/main/blueprints/automation/life_receit/numeric_threshold.yaml
+  input:
+    printer:
+      name: Printer
+      description: The Life Receit notify entity.
+      selector:
+        entity:
+          domain: notify
+          integration: life_receit
+    entity:
+      name: Sensor
+      selector:
+        entity:
+          domain:
+            - sensor
+            - input_number
+            - number
+    direction:
+      name: Direction
+      default: above
+      selector:
+        select:
+          options:
+            - above
+            - below
+    threshold:
+      name: Threshold
+      default: 0
+      selector:
+        number:
+          mode: box
+          min: -100000
+          max: 100000
+          step: any
+    title:
+      name: Title
+      default: "{{ trigger.to_state.name }}"
+      selector:
+        text:
+    message:
+      name: Message
+      default: >-
+        {{ trigger.to_state.state }}{{ trigger.to_state.attributes.unit_of_measurement | default('') }}
+        ({{ direction }} {{ threshold }}) at {{ now().strftime('%H:%M') }}
+      selector:
+        text:
+          multiline: true
+
+variables:
+  direction: !input direction
+  threshold: !input threshold
+
+triggers:
+  - trigger: state
+    entity_id: !input entity
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% set cur = trigger.to_state.state | float(none) if trigger.to_state is not none else none %}
+      {% set prev = trigger.from_state.state | float(none) if trigger.from_state is not none else none %}
+      {% if cur is none %}false
+      {% elif direction == 'above' %}{{ cur > threshold and (prev is none or prev <= threshold) }}
+      {% else %}{{ cur < threshold and (prev is none or prev >= threshold) }}
+      {% endif %}
+
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: !input printer
+    data:
+      title: !input title
+      message: !input message
+
+mode: queued
+max: 10

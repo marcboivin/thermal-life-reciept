@@ -5,6 +5,7 @@ Custom integration to print text on a [Life Receit](firmware/README.md) printer 
 ## Repository layout
 
 - `custom_components/life_receit/`: the Home Assistant integration (installed through HACS).
+- `blueprints/automation/life_receit/`: automation blueprints (imported from the README buttons).
 - `firmware/`: ESP32-C3 PlatformIO firmware for the printer, with wiring and build instructions in [firmware/README.md](firmware/README.md).
 
 ## Install with HACS
@@ -57,6 +58,18 @@ automation:
           title: "Good morning"
           message: "{{ states('weather.home') }}, {{ state_attr('weather.home', 'temperature') }} degrees"
 ```
+
+## Blueprints
+
+HACS does not install blueprints, so import them with the buttons below (or **Settings, Automations & scenes, Blueprints, Import blueprint** with the URL). Each one asks you to pick the Life Receit notify entity.
+
+| Blueprint | What it does | Import |
+|---|---|---|
+| Print on entity state change | Prints when an entity changes state, optionally only to a given state (door open, motion on...) | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmarcboivin%2Fthermal-life-reciept%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Flife_receit%2Fentity_state_change.yaml) |
+| Print when a value crosses a threshold | Prints once when a numeric sensor goes above or below a value | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmarcboivin%2Fthermal-life-reciept%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Flife_receit%2Fnumeric_threshold.yaml) |
+| Scheduled print | Prints a templated message at a set time on chosen days | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmarcboivin%2Fthermal-life-reciept%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Flife_receit%2Fscheduled_print.yaml) |
+
+Titles and messages are templates; the state-change and threshold blueprints can use the `trigger` variable (for example `{{ trigger.to_state.name }}`).
 
 ## Options
 

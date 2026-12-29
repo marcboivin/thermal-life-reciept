@@ -1,0 +1,78 @@
+blueprint:
+  name: Life Receit - Print on entity state change
+  description: >
+    Print a line on the Life Receit printer when an entity changes state.
+    Optionally only when it changes to a specific state (for example "on" or "open").
+    Attribute-only changes are ignored.
+  domain: automation
+  author: marcboivin
+  source_url: https://github.com/marcboivin/thermal-life-reciept/blob/main/blueprints/automation/life_receit/entity_state_change.yaml
+  input:
+    printer:
+      name: Printer
+      description: The Life Receit notify entity.
+      selector:
+        entity:
+          domain: notify
+          integration: life_receit
+    entity:
+      name: Entity
+      description: The entity to watch.
+      selector:
+        entity:
+    to_state:
+      name: Only when the new state is
+      description: Leave empty to print on any state change.
+      default: ""
+      selector:
+        text:
+    ignore_unavailable:
+      name: Ignore unavailable and unknown
+      default: true
+      selector:
+        boolean:
+    title:
+      name: Title
+      description: Templates can use the trigger variable.
+      default: "{{ trigger.to_state.name }}"
+      selector:
+        text:
+    message:
+      name: Message
+      description: Templates can use the trigger variable.
+      default: >-
+        {{ trigger.from_state.state }} -> {{ trigger.to_state.state }}
+        at {{ now().strftime('%H:%M') }}
+      selector:
+        text:
+          multiline: true
+
+variables:
+  to_state_filter: !input to_state
+  ignore_unavailable: !input ignore_unavailable
+
+triggers:
+  - trigger: state
+    entity_id: !input entity
+
+conditions:
+  - condition: template
+    value_template: >-
+      {% set f = trigger.from_state %}
+      {% set t = trigger.to_state %}
+      {{ f is not none and t is not none
+         and f.state != t.state
+         and (to_state_filter | length == 0 or t.state == to_state_filter)
+         and not (ignore_unavailable and (t.state in ['unavailable', 'unknown']
+                  or f.state in ['unavailable', 'unknown'])) }}
+
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: !input printer
+    data:
+      title: !input title
+      message: !input message
+
+mode: queued
+max: 10

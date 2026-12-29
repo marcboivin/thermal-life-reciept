@@ -1,0 +1,72 @@
+blueprint:
+  name: Life Receit - Scheduled print
+  description: >
+    Print a templated message on the Life Receit printer at a set time, on the days
+    you choose. Good for a morning summary, a daily agenda or a reminder list.
+  domain: automation
+  author: marcboivin
+  source_url: https://github.com/marcboivin/thermal-life-reciept/blob/main/blueprints/automation/life_receit/scheduled_print.yaml
+  input:
+    printer:
+      name: Printer
+      description: The Life Receit notify entity.
+      selector:
+        entity:
+          domain: notify
+          integration: life_receit
+    time:
+      name: Time
+      default: "07:30:00"
+      selector:
+        time:
+    weekdays:
+      name: Days
+      default:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+        - sat
+        - sun
+      selector:
+        select:
+          multiple: true
+          options:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+    title:
+      name: Title
+      default: "Good morning"
+      selector:
+        text:
+    message:
+      name: Message
+      description: "A template. Example: {{ states('sensor.outdoor_temperature') }} degrees"
+      default: "{{ now().strftime('%A %d %B') }}"
+      selector:
+        text:
+          multiline: true
+
+triggers:
+  - trigger: time
+    at: !input time
+
+conditions:
+  - condition: time
+    weekday: !input weekdays
+
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: !input printer
+    data:
+      title: !input title
+      message: !input message
+
+mode: single
