@@ -12,12 +12,23 @@ Custom integration to print text on a [Life Receit](firmware/README.md) printer 
 
 [![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=marcboivin&repository=thermal-life-reciept&category=integration)
 
-Click the button above (it needs HACS installed and your instance set on [my.home-assistant.io](https://my.home-assistant.io)), or do it manually:
+Click the button above (your instance must be set on [my.home-assistant.io](https://my.home-assistant.io)), or do it manually.
+
+**Home Assistant 2026.11 or newer (Marketplace replaces HACS):**
+
+1. **Settings, Marketplace**, then **Add from link** (connect GitHub if asked).
+2. Enter `marcboivin/thermal-life-reciept`, type **Integration**, then **Add**.
+3. Open **Life Receit**, select **Install**.
+
+Do not add this repository under **Settings, Apps**. That is only for add-on (app) repositories.
+
+**Home Assistant 2026.10 or older (HACS):**
 
 1. HACS, then the menu (three dots), then **Custom repositories**.
 2. Add this repository's GitHub URL, category **Integration**.
 3. Download **Life Receit**, then restart Home Assistant.
-4. **Settings, Devices & services, Add integration, Life Receit.** Enter the printer host (`receipt.local` or its IP) and the API key from the printer's `/admin` page.
+
+**Then, on both:** **Settings, Devices & services, Add integration, Life Receit.** Enter the printer host (`receipt.local` or its IP) and the API key from the printer's `/admin` page.
 
 Requires Home Assistant 2024.12 or newer. The printer must be reachable over HTTP (port 80) from Home Assistant.
 
