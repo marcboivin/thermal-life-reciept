@@ -10,6 +10,10 @@ Custom integration to print text on a [Life Receit](firmware/README.md) printer 
 
 ## Install with HACS
 
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=marcboivin&repository=thermal-life-reciept&category=integration)
+
+Click the button above (it needs HACS installed and your instance set on [my.home-assistant.io](https://my.home-assistant.io)), or do it manually:
+
 1. HACS, then the menu (three dots), then **Custom repositories**.
 2. Add this repository's GitHub URL, category **Integration**.
 3. Download **Life Receit**, then restart Home Assistant.
